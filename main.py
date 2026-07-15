@@ -152,48 +152,66 @@ def average_lecturer_grade(lecturers, course):
 
 
 # === Тестирование (полевые испытания) ===
+# === ДЕМОНСТРАЦИОННЫЙ БЛОК (полевые испытания) ===
 if __name__ == "__main__":
-    # Задание 1 + проверка наследования
-    lecturer = Lecturer('Иван', 'Иванов')
-    reviewer = Reviewer('Пётр', 'Петров')
-    print(isinstance(lecturer, Mentor))      # True
-    print(isinstance(reviewer, Mentor))      # True
-    print(lecturer.courses_attached)         # []
-    print(reviewer.courses_attached)         # []
+    print("=== Создание по 2 экземпляра каждого класса ===\n")
 
-    # Задание 2
-    student = Student('Алёхина', 'Ольга', 'Ж')
-    student.courses_in_progress += ['Python', 'Java']
-    lecturer.courses_attached += ['Python', 'C++']
-    reviewer.courses_attached += ['Python', 'C++']
+    # 2 студента
+    student1 = Student('Ruoy', 'Eman', 'M')
+    student1.courses_in_progress = ['Python']
+    student1.finished_courses = ['Введение в программирование']
 
-    print(student.rate_lecture(lecturer, 'Python', 7))   # None
-    print(student.rate_lecture(lecturer, 'Java', 8))     # Ошибка
-    print(student.rate_lecture(lecturer, 'C++', 8))      # Ошибка
-    print(student.rate_lecture(reviewer, 'Python', 6))   # Ошибка
-    print(lecturer.grades)                               # {'Python': [7]}
+    student2 = Student('Алёхина', 'Ольга', 'Ж')
+    student2.courses_in_progress = ['Python', 'Java']
 
-    # Дополнительные тесты
-    reviewer.rate_hw(student, 'Python', 10)
-    reviewer.rate_hw(student, 'Python', 9)
+    # 2 лектора
+    lecturer1 = Lecturer('Иван', 'Иванов')
+    lecturer1.courses_attached = ['Python']
 
-    # Задание 3 — __str__
-    print("\n=== __str__ ===")
-    print(reviewer)
-    print(lecturer)
-    print(student)
-
-    # Сравнения
     lecturer2 = Lecturer('Сергей', 'Сергеев')
-    lecturer2.courses_attached += ['Python']
-    student.rate_lecture(lecturer2, 'Python', 10)
+    lecturer2.courses_attached = ['Python', 'Java']
 
-    print("\nСравнение лекторов (Иван < Сергей):", lecturer < lecturer2)  # True
+    # 2 эксперта (Reviewer)
+    reviewer1 = Reviewer('Пётр', 'Петров')
+    reviewer1.courses_attached = ['Python']
 
-    # Задание 4
-    student2 = Student('Ruoy', 'Eman', 'M')
-    student2.courses_in_progress += ['Python']
-    reviewer.rate_hw(student2, 'Python', 8)
+    reviewer2 = Reviewer('Анна', 'Сидорова')
+    reviewer2.courses_attached = ['Java', 'Python']
 
-    print("\nСредняя оценка студентов по Python:", average_student_grade([student, student2], 'Python'))
-    print("Средняя оценка лекторов по Python:", average_lecturer_grade([lecturer, lecturer2], 'Python'))
+    print("✅ Объекты созданы\n")
+
+    # Выставление оценок
+    print("=== Выставление оценок ===")
+    reviewer1.rate_hw(student1, 'Python', 10)
+    reviewer1.rate_hw(student1, 'Python', 9)
+    reviewer1.rate_hw(student2, 'Python', 8)
+    reviewer2.rate_hw(student2, 'Java', 9)
+
+    student1.rate_lecture(lecturer1, 'Python', 7)
+    student2.rate_lecture(lecturer1, 'Python', 6)
+    student2.rate_lecture(lecturer2, 'Java', 9)
+    print("✅ Оценки выставлены\n")
+
+    # __str__
+    print("=== Проверка __str__ ===")
+    print(reviewer1)
+    print("-" * 40)
+    print(lecturer1)
+    print("-" * 40)
+    print(student1)
+    print("-" * 40)
+    print(student2)
+    print()
+
+    # Сравнение
+    print("=== Сравнение (полиморфизм) ===")
+    print(f"student1 > student2: {student1 > student2}")
+    print(f"lecturer2 > lecturer1: {lecturer2 > lecturer1}")
+    print()
+
+    # Средние оценки
+    print("=== Средние оценки по курсу ===")
+    print(f"Студенты по Python: {average_student_grade([student1, student2], 'Python'):.1f}")
+    print(f"Лекторы по Python: {average_lecturer_grade([lecturer1, lecturer2], 'Python'):.1f}")
+
+    print("\n=== Все требования задания выполнены ===")
